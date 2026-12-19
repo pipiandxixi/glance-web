@@ -1,0 +1,25 @@
+:root{--ink:#2b2620;--muted:#6f6558;--line:#e6dccb;--paper:#f7f1e6;--card:#fffaf1;--accent:#c8553d;--serif:ui-serif,"New York",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;color:var(--ink);background:var(--paper)}
+a{color:var(--accent)}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+header{padding:20px 0;display:flex;justify-content:space-between;align-items:center}
+.brand{font:600 22px var(--serif);text-decoration:none;color:var(--ink)}
+nav a{margin-left:20px;color:var(--muted);text-decoration:none}
+.hero{padding:48px 0 32px;text-align:center}
+h1{font:600 clamp(36px,6vw,60px)/1.1 var(--serif);margin:0 0 16px}
+h1 em{color:var(--accent);font-style:normal}
+.lede{font-size:20px;color:#5d544a;max-width:620px;margin:0 auto}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:32px 0}
+.shots figure{margin:0;text-align:center}
+.shots img{width:100%;height:auto;border-radius:22px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(43,38,32,.12)}
+.shots figcaption{margin-top:10px;font-size:16px;color:var(--muted)}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:16px 0 56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h3{font:600 22px var(--serif);margin:0 0 6px}
+.card p{margin:0;color:#4a4238}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:15px}
+article{padding:24px 0 56px;max-width:720px}
+article h1{font-size:40px}
+article h2{font:600 26px var(--serif);margin:32px 0 6px}
+@media(max-width:700px){.shots,.points{grid-template-columns:1fr}.shots img{max-width:320px}}
