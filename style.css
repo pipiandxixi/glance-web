@@ -25,7 +25,7 @@ body{
 }
 a{color:var(--accent);text-underline-offset:3px}
 a:hover{color:var(--accent-dark)}
-img,video{max-width:100%;display:block}
+img,video{max-width:100%;height:auto;display:block}
 
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 
@@ -163,6 +163,7 @@ h2{
 .shots figure{margin:0;text-align:center}
 .shots img{
   width:100%;
+  height:auto;
   border-radius:26px;
   border:1px solid var(--line);
   box-shadow:var(--shadow);
@@ -277,6 +278,8 @@ h2{
 }
 .strip-4 figure{margin:0;text-align:center}
 .strip-4 img{
+  width:100%;
+  height:auto;
   border-radius:20px;
   border:1px solid var(--line);
   box-shadow:0 8px 20px rgba(43,38,32,.08);
