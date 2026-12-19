@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security &amp; Privacy Architecture – CaptionAid</title>
+<meta name="description" content="How CaptionAid protects sensitive conversations and printed mail: on-device live captions, local masking of private numbers before cloud summaries, zero accounts, and honest security boundaries.">
+<link rel="canonical" href="https://captionaid.com/security.html">
+<meta property="og:title" content="Security & Privacy Architecture – CaptionAid">
+<meta property="og:description" content="See exactly what stays on your iPhone and what happens when you opt in to cloud summaries or Read.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://captionaid.com/security.html">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./">
+      <img src="img/icon.png" alt="CaptionAid app icon" width="34" height="34">
+      Caption<span>Aid</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="./#features">Features</a>
+      <a href="security.html" aria-current="page">Security</a>
+      <a href="compare.html">Compare</a>
+      <a href="guides.html">Guides</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="wide-article" style="max-width:860px">
+      <h1>Security &amp; privacy architecture</h1>
+      <p class="updated">Last updated: December 19, 2026 · Built for people who talk about health, family, money, and work.</p>
+
+      <div class="callout">
+        <p><strong>Plain promise:</strong> For everyday live captions, nothing leaves your iPhone. When you choose a cloud-assisted Plus feature (Sum up, To-dos by voice, or Read on a photo), private numbers are detected and covered on your device <em>first</em>, and you confirm before anything is sent.</p>
+      </div>
+
+      <h2>Two separate data paths</h2>
+      <p>Many transcription apps send your microphone stream straight to a remote server in the background. CaptionAid separates everyday listening from optional cloud assistance so you always know which path you are using.</p>
+
+      <h3>Path A: Everyday listening (Free &amp; Plus)</h3>
+      <div class="flow" aria-label="Local processing flow">
+        <div class="flow-step local">
+          <span class="tag">On-device</span>
+          <strong>Microphone</strong>
+          <p>Audio is captured on your iPhone only while you are actively listening.</p>
+        </div>
+        <div class="flow-step local">
+          <span class="tag">On-device</span>
+          <strong>Live captions</strong>
+          <p>Speech recognition runs locally on your iPhone—no cloud transcription server.</p>
+        </div>
+        <div class="flow-step local">
+          <span class="tag">On-device</span>
+          <strong>Speaker colors</strong>
+          <p>Plus speaker separation uses a small model running directly on your iPhone.</p>
+        </div>
+        <div class="flow-step local">
+          <span class="tag">On-device</span>
+          <strong>Local storage</strong>
+          <p>Talks, audio, and text stay in local app storage until you delete them.</p>
+        </div>
+      </div>
+
+      <h3>Path B: Optional cloud help (Plus only, user-initiated)</h3>
+      <div class="flow" aria-label="Optional cloud summary flow">
+        <div class="flow-step local">
+          <span class="tag">Step 1 · Local</span>
+          <strong>Detect &amp; mask</strong>
+          <p>Phone, card, and other private numbers are found and covered on your iPhone first.</p>
+        </div>
+        <div class="flow-step local">
+          <span class="tag">Step 2 · Local</span>
+          <strong>You confirm</strong>
+          <p>A preview shows what is covered before anything leaves your device.</p>
+        </div>
+        <div class="flow-step cloud">
+          <span class="tag">Step 3 · HTTPS</span>
+          <strong>Process request</strong>
+          <p>Masked text or photo travels over encrypted HTTPS solely to generate your summary.</p>
+        </div>
+        <div class="flow-step local">
+          <span class="tag">Step 4 · Local</span>
+          <strong>Put back locally</strong>
+          <p>Labels are matched back on your iPhone. Our server keeps nothing after replying.</p>
+        </div>
+      </div>
+
+      <h2>What gets masked—and what stays</h2>
+      <p>Summary quality depends on everyday context, so our on-device masking focuses on sensitive identifiers while leaving helpful context intact:</p>
+      <div class="grid-2" style="margin:18px 0 24px">
+        <div class="card">
+          <h3>Covered on your iPhone first</h3>
+          <ul>
+            <li>Phone numbers</li>
+            <li>Card and account-style number sequences</li>
+            <li>Other detected private identifiers in talks and printed photos</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>May remain for useful summaries</h3>
+          <ul>
+            <li>Everyday times and dates (e.g., appointment hours)</li>
+            <li>Street numbers needed to make sense of a note or address</li>
+            <li>Words and general context of the conversation</li>
+          </ul>
+        </div>
+      </div>
+      <p>Because automated detection cannot guarantee 100% accuracy on every handwriting style, unusual layout, or photo angle, CaptionAid always shows a <strong>Kept private</strong> preview so you can double-check before confirming.</p>
+
+      <h2>What we deliberately do not do</h2>
+      <ul>
+        <li><strong>No user accounts or passwords:</strong> No email sign-up, no social login, and no cloud profile of your conversations.</li>
+        <li><strong>No ad networks or tracking SDKs:</strong> The app does not track you across apps or sell data to anyone.</li>
+        <li><strong>No silent cloud fallback:</strong> Live captions do not secretly upload audio if your connection drops or changes.</li>
+        <li><strong>No retention on our summary server:</strong> After processing a Sum up, To-do, or Read request, the server does not save your talk, audio, or photo.</li>
+        <li><strong>Zero-cookie marketing website:</strong> This website (<code>captionaid.com</code>) is pure static HTML and CSS—no cookies, no login, and no third-party analytics trackers.</li>
+      </ul>
+
+      <h2>How subscriptions &amp; feedback stay anonymous</h2>
+      <ul>
+        <li><strong>Plus verification:</strong> Payments happen exclusively through Apple’s App Store. To verify Plus access, the app sends Apple’s signed StoreKit 2 subscription transaction to our server—we never receive your name, billing address, or card number.</li>
+        <li><strong>In-app Feedback:</strong> If you send feedback or a bug report from <strong>Settings → Feedback</strong>, it is stored on our server alongside an anonymous device identifier so we can reply right inside the app, without linking to your name or Apple ID.</li>
+        <li><strong>Local exports (Plus):</strong> Zip exports are generated on your iPhone and handed to the iOS share sheet so you control where your backup goes.</li>
+      </ul>
+
+      <h2>Honest limits for regulated workplaces</h2>
+      <p>If you work in healthcare, law, or corporate environments with strict compliance policies (such as HIPAA or formal NDAs):</p>
+      <ul>
+        <li><strong>Everyday Free live captions</strong> stay entirely on your iPhone and never contact a server.</li>
+        <li><strong>Avoid cloud-assisted Plus features</strong> (Sum up, To-dos by voice, Read photo summaries) for regulated or strictly confidential documents unless your organization approves masked cloud processing.</li>
+        <li>CaptionAid is an independent accessibility tool, not a HIPAA-certified enterprise system and not a medical device.</li>
+      </ul>
+
+      <div class="inline-link-row" style="justify-content:flex-start">
+        <a class="btn btn-secondary" href="privacy.html">Read Privacy Policy</a>
+        <a class="btn btn-secondary" href="compare.html">Compare with other apps</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 CaptionAid · Secure Transcribe</div>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="security.html">Security</a>
+        <a href="compare.html">Compare</a>
+        <a href="guides.html">Guides</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
